@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain Registration – CodifyBD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--ink:#0d0d14;--paper:#f7f5f0;--cream:#edeae2;--white:#ffffff;--red:#d94f2c;--red-lt:#fff1ee;--blue:#1b50ff;--muted:#7b7672;--border:rgba(13,13,20,.10);--sh-sm:0 2px 12px rgba(13,13,20,.07);--sh-md:0 12px 40px rgba(13,13,20,.10);--sh-lg:0 32px 80px rgba(13,13,20,.13);--ff-d:'Playfair Display',Georgia,serif;--ff-b:'Plus Jakarta Sans',system-ui,sans-serif;--ff-m:'Fira Code',monospace}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--ff-b);background:var(--paper);color:var(--ink);overflow-x:hidden}
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 56px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,245,240,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{font-family:var(--ff-d);font-weight:800;font-size:1.45rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
+    .logo em{font-style:normal;color:var(--red)}
+    .nav-links{display:flex;gap:4px;align-items:center}
+    .nav-links a{font-size:.875rem;font-weight:500;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:6px}
+    .nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--cream)}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .nav-phone{font-size:.75rem;color:var(--muted);text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:6px}
+    .nav-btn{font-weight:600;font-size:.875rem;background:var(--ink);color:var(--white);padding:9px 22px;border-radius:8px;text-decoration:none}
+    .nav-toggle{display:none;font-size:1.5rem;cursor:pointer;color:var(--muted);padding:4px;background:none;border:none}
+    .nav-dropdown{position:relative}
+    .nav-drop-trigger{cursor:pointer}
+    .nav-dropdown-content{display:none;position:absolute;top:100%;left:0;min-width:200px;background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--sh-md);padding:8px 0;margin-top:8px}
+    .nav-dropdown:hover .nav-dropdown-content{display:block}
+    .nav-dropdown-content a{display:block;padding:10px 16px;font-size:.85rem;color:var(--muted);text-decoration:none}
+    .nav-dropdown-content a:hover{background:var(--cream);color:var(--ink)}
+    .hero{background:var(--ink);padding:140px 56px 80px;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px}
+    .hero h1{font-family:var(--ff-d);font-weight:900;font-size:clamp(2.5rem,5vw,3.5rem);color:var(--white);margin-bottom:16px}
+    .hero p{font-size:1.1rem;color:rgba(255,255,255,.5);margin-bottom:24px}
+    .domain-search{max-width:600px;margin:0 auto;position:relative}
+    .ds-input{width:100%;padding:18px 160px 18px 24px;font-size:1.1rem;border:2px solid var(--red);border-radius:12px;background:var(--white);color:var(--ink)}
+    .ds-btn{position:absolute;right:8px;top:8px;padding:12px 28px;background:var(--red);color:var(--white);border:none;border-radius:8px;font-weight:600;cursor:pointer}
+    .ds-btn:hover{background:#c24025}
+    .ds-result{margin-top:16px;padding:16px;border-radius:10px;display:none}
+    .ds-result.available{background:#edfdf4;border:1px solid #16a34a}
+    .ds-result.unavailable{background:#fef2f2;border:1px solid #dc2626}
+    .dr-name{font-weight:600;font-size:1.1rem;margin-bottom:8px}
+    .dr-price{font-family:var(--ff-d);font-weight:700;font-size:1.4rem}
+    .dr-price sub{font-size:.9rem}
+    .dr-add{background:var(--red);color:var(--white);padding:10px 20px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+    .page-content{padding:60px 56px;max-width:1100px;margin:0 auto}
+    .section-title{font-family:var(--ff-d);font-weight:800;font-size:1.8rem;margin-bottom:8px}
+    .section-desc{font-size:.95rem;color:var(--muted);margin-bottom:36px}
+    .domain-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .domain-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center}
+    .dc-info{display:flex;align-items:center;gap:16px}
+    .dc-icon{width:48px;height:48px;border-radius:12px;background:var(--red-lt);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+    .dc-name{font-family:var(--ff-d);font-weight:700;font-size:1.3rem}
+    .dc-ext{font-size:.85rem;color:var(--muted)}
+    .dc-price{text-align:right}
+    .dc-amount{font-family:var(--ff-d);font-weight:700;font-size:1.5rem}
+    .dc-amount sub{font-size:.8rem}
+    .dc-year{font-size:.75rem;color:var(--muted)}
+    .dc-btn{background:var(--ink);color:var(--white);padding:10px 20px;border:none;border-radius:8px;font-weight:600;cursor:pointer;margin-left:16px}
+    .dc-btn:hover{background:var(--red)}
+    .features{background:var(--cream);border-radius:20px;padding:48px;margin:48px 0}
+    .features h2{font-family:var(--ff-d);font-weight:700;margin-bottom:32px;text-align:center}
+    .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .feat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+    .feat-icon{font-size:2rem;margin-bottom:12px}
+    .feat-title{font-weight:600;margin-bottom:8px}
+    .feat-desc{font-size:.85rem;color:var(--muted)}
+    footer{background:var(--ink);color:var(--white);padding:64px 56px 32px}
+    .ft-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+    .ft-logo{font-family:var(--ff-d);font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+    .ft-logo em{font-style:normal;color:var(--red)}
+    .ft-tagline{font-size:.8rem;color:rgba(255,255,255,.38);line-height:1.6;margin-bottom:24px}
+    .ft-socials{display:flex;gap:8px}
+    .ft-soc{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.45)}
+    .ft-soc:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .ft-col-t{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:18px}
+    .ft-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .ft-links a{font-size:.9rem;color:rgba(255,255,255,.6);text-decoration:none}
+    .ft-links a:hover{color:var(--red)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+    .ft-copy{font-size:.8rem;color:rgba(255,255,255,.38)}
+    .ft-status{display:flex;align-items:center;gap:8px}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+    .status-txt{font-size:.7rem;color:rgba(255,255,255,.32)}
+    @media(max-width:1100px){nav{padding:0 28px}.nav-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:rgba(247,245,240,.98);flex-direction:column;padding:16px;border-bottom:1px solid var(--border)}.nav-links.active{display:flex}.nav-right{display:none}.domain-list{grid-template-columns:1fr}.nav-dropdown{width:100%}.nav-drop-trigger{display:flex;justify-content:space-between;padding:12px 16px;background:var(--cream);border-radius:8px}.nav-dropdown-content{position:static;box-shadow:none;border:none;border-radius:8px;padding:0;margin:0;background:var(--white);display:none}.nav-dropdown.active .nav-dropdown-content{display:block}.ft-top{grid-template-columns:1fr 1fr;gap:40px}}
+    @media(max-width:640px){nav{padding:0 18px}.hero,.page-content{padding:120px 18px 48px}.ds-input{padding:14px 14px 14px 14px;font-size:1rem}.ds-btn{position:static;width:100%;margin-top:12px}.feat-grid{grid-template-columns:1fr 1fr}.ft-top{grid-template-columns:1fr}.ft-bottom{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="index.html" class="logo">
+    <span class="logo-dot"></span>
+    CodifyBD<em>.</em>
+  </a>
+  <button class="nav-toggle" id="navToggle">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Home</a>
+    <div class="nav-dropdown" id="navDropdown">
+      <a href="#services" class="nav-drop-trigger">Services ▾</a>
+      <div class="nav-dropdown-content">
+        <a href="domain-registration.html" data-page="domain-registration">Domain Registration</a>
+        <a href="hosting.html" data-page="hosting">Web Hosting</a>
+        <a href="website-development.html">Website Development</a>
+        <a href="software-development.html">Software Development</a>
+        <a href="bulk-sms.html">Bulk SMS Service</a>
+        <a href="social-media.html">Social Media</a>
+        <a href="seo.html">SEO</a>
+        <a href="ecommerce.html">E-Commerce</a>
+      </div>
+    </div>
+    <a href="about.html" data-page="about">About</a>
+    <a href="#pricing">Pricing</a>
+    <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+    <a href="contact.html" data-page="contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+8801700000000" class="nav-phone">+880 17-0000-0000</a>
+    <a href="contact.html" class="nav-btn">Get Started →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Domain Registration</h1>
+  <p>Secure your perfect domain name. Fast, reliable, and affordable.</p>
+  <div class="domain-search">
+    <input type="text" class="ds-input" placeholder=" example.com" id="domainInput">
+    <button class="ds-btn" onclick="checkDomain()">Check Availability</button>
+  </div>
+  <div class="ds-result" id="searchResult"></div>
+</header>
+
+<main class="page-content">
+  <h2 class="section-title">Popular Domain Extensions</h2>
+  <p class="section-desc">Register your desired domain today. Click "Add to Cart" to proceed.</p>
+  
+  <div class="domain-list">
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.com</div>
+          <div class="dc-ext">Best for business</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>1,200</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.com',1200)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.com.bd</div>
+          <div class="dc-ext">Bangladesh's #1 choice</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>2,500</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.com.bd',2500)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.net</div>
+          <div class="dc-ext">Network & tech</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>1,400</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.net',1400)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.org</div>
+          <div class="dc-ext">Non-profit & organization</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>1,500</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.org',1500)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.bd</div>
+          <div class="dc-ext">Bangladesh short</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>1,800</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.bd',1800)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.io</div>
+          <div class="dc-ext">Tech startups</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>8,500</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.io',8500)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.co</div>
+          <div class="dc-ext">Global startup</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>3,200</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.co',3200)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.shop</div>
+          <div class="dc-ext">E-commerce</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>4,500</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.shop',4500)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.info</div>
+          <div class="dc-ext">Information</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>999</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.info',999)">Add to Cart</button>
+    </div>
+    
+    <div class="domain-card">
+      <div class="dc-info">
+        <div class="dc-icon">🌐</div>
+        <div>
+          <div class="dc-name">.xyz</div>
+          <div class="dc-ext">Modern & creative</div>
+        </div>
+      </div>
+      <div class="dc-price">
+        <div class="dc-amount"><sub>৳</sub>850</div>
+        <div class="dc-year">per year</div>
+      </div>
+      <button class="dc-btn" onclick="addToCart('.xyz',850)">Add to Cart</button>
+    </div>
+  </div>
+  
+  <div class="features">
+    <h2>Why Register with CodifyBD?</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">Free SSL</div>
+        <div class="feat-desc">Free SSL certificate with every domain</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-title">DNS Protection</div>
+        <div class="feat-desc">Advanced DNSSEC security</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">↩️</div>
+        <div class="feat-title">Easy Renewal</div>
+        <div class="feat-desc">Simple one-click domain renewal</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-title">24/7 Support</div>
+        <div class="feat-desc">Expert domain support team</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo"><span style="color:var(--red)">●</span> CodifyBD<em>.</em></div>
+      <div class="ft-tagline">Bangladesh's trusted digital partner — building brands, websites, software, and digital futures since 2016.</div>
+      <div class="ft-socials">
+        <div class="ft-soc">f</div><div class="ft-soc">in</div><div class="ft-soc">yt</div><div class="ft-soc">𝕏</div>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-t">Services</div>
+      <ul class="ft-links">
+        <li><a href="domain-registration.html">Domain Registration</a></li><li><a href="hosting.html">Web Hosting</a></li><li><a href="website-development.html">Website Dev</a></li><li><a href="software-development.html">Software</a></li><li><a href="bulk-sms.html">Bulk SMS</a></li><li><a href="ecommerce.html">E-Commerce</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Company</div>
+      <ul class="ft-links">
+        <li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Support</div>
+      <ul class="ft-links">
+        <li><a href="#">Help Center</a></li><li><a href="#">Client Portal</a></li><li><a href="#">Submit Ticket</a></li><li><a href="#">Server Status</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2024 CodifyBD Ltd. — Trade License: DNCC/TL/2016/XXXXX</div>
+    <div class="ft-status"><div class="status-dot"></div><div class="status-txt">All systems operational</div></div>
+  </div>
+</footer>
+
+<script>
+const prices={'.com':1200,'.com.bd':2500,'.net':1400,'.org':1500,'.bd':1800,'.io':8500,'.co':3200,'.shop':4500,'.info':999,'.xyz':850};
+function checkDomain(){const input=document.getElementById('domainInput').value.trim().toLowerCase();if(!input)return;const domain=input.replace(/^(https?:\/\/)?(www\.)?/,'').replace(/\/.*/,'');const ext=domain.includes('.')?'.'+domain.split('.').pop():'.com';const result=document.getElementById('searchResult');if(prices[ext]){result.className='ds-result available';result.style.display='block';result.innerHTML=`<div class="dr-name">${domain} is available!</div><div class="dr-price">৳${prices[ext]}<sub>/year</sub></div><button class="dr-add" onclick="addToCart('${domain}',${prices[ext]})">Add to Cart - ৳${prices[ext]}</button>`}else{result.className='ds-result unavailable';result.style.display='block';result.innerHTML='<div class="dr-name">This extension is not available</div>'}}
+function addToCart(domain,price){alert(domain+' - ৳'+price+' added to cart! Proceed to checkout.')}
+</script>
+<script>
+// Highlight active page in nav
+(function(){
+  const page=location.pathname.split('/').pop().replace('.html','')||'index';
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+    if(a.dataset.page===page)a.classList.add('active');else a.classList.remove('active');
+  });
+})();
+document.querySelector('.nav-toggle')?.addEventListener('click',()=>document.querySelector('.nav-links').classList.toggle('active'));
+document.addEventListener('click',(e)=>{if(!e.target.closest('.nav-links')&&!e.target.closest('.nav-toggle'))document.querySelector('.nav-links')?.classList.remove('active')});
+</script>
+</body>
+</html>

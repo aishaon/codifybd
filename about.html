@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – CodifyBD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+  <script src="assets/js/main.js" defer></script>
+  <style>
+    .page-header{background:var(--ink);padding:140px 56px 80px;text-align:center;position:relative;overflow:hidden}
+    .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 90% at 50% 20%,black 10%,transparent 80%)}
+    .page-header h1{font-family:var(--ff-d);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);letter-spacing:-.03em;margin-bottom:18px}
+    .page-header p{font-family:var(--ff-b);font-size:1.1rem;color:rgba(255,255,255,.5);max-width:540px;margin:0 auto;line-height:1.7}
+    .page-content{padding:80px 56px;max-width:1200px;margin:0 auto}
+    .section-title{font-family:var(--ff-d);font-weight:800;font-size:2rem;letter-spacing:-.02em;margin-bottom:16px}
+    .section-text{font-family:var(--ff-b);font-size:.95rem;line-height:1.8;color:var(--muted)}
+    .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+    .value-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;transition:transform .25s,box-shadow .25s}
+    .value-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+    .value-icon{width:56px;height:56px;border-radius:12px;background:var(--red-lt);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 18px}
+    .value-title{font-family:var(--ff-d);font-weight:700;font-size:1.1rem;letter-spacing:-.01em;margin-bottom:8px}
+    .value-desc{font-family:var(--ff-b);font-size:.85rem;line-height:1.6;color:var(--muted)}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;background:var(--ink);border-radius:20px;padding:48px;margin:60px 0}
+    .stat-item{text-align:center}
+    .stat-n{font-family:var(--ff-d);font-weight:900;font-size:3rem;color:var(--white);letter-spacing:-.04em}
+    .stat-n span{color:var(--red)}
+    .stat-l{font-family:var(--ff-b);font-size:.8rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em}
+    .team-section{background:var(--cream);border-radius:20px;padding:60px;margin-top:60px}
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+    .team-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
+    .team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--red),#ff8a65);display:flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-weight:700;font-size:1.5rem;color:#fff;margin:0 auto 16px}
+    .team-name{font-family:var(--ff-d);font-weight:700;font-size:1rem;margin-bottom:4px}
+    .team-role{font-family:var(--ff-b);font-size:.8rem;color:var(--muted)}
+    footer{background:var(--ink);color:var(--white);padding:80px 56px 40px;margin-top:80px}
+    .ft-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+    .ft-logo{font-family:var(--ff-d);font-weight:800;font-size:1.5rem;letter-spacing:-.03em;color:var(--white);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+    .ft-logo em{font-style:normal;color:var(--red)}
+    .ft-tagline{font-family:var(--ff-b);font-size:.83rem;font-weight:400;color:rgba(255,255,255,.38);line-height:1.7;max-width:260px;margin-bottom:28px}
+    .ft-socials{display:flex;gap:10px}
+    .ft-soc{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-family:var(--ff-b);font-size:.78rem;font-weight:600;color:rgba(255,255,255,.45);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+    .ft-soc:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .ft-col-t{font-family:var(--ff-b);font-weight:600;font-size:.82rem;letter-spacing:.04em;color:rgba(255,255,255,.85);text-transform:uppercase;margin-bottom:20px}
+    .ft-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .ft-links a{font-family:var(--ff-b);font-size:.82rem;font-weight:400;color:rgba(255,255,255,.38);text-decoration:none;transition:color .18s}
+    .ft-links a:hover{color:var(--red)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .ft-copy{font-family:var(--ff-m);font-size:.72rem;color:rgba(255,255,255,.28);letter-spacing:.04em}
+    .ft-status{display:flex;align-items:center;gap:8px}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 2.2s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .status-txt{font-family:var(--ff-m);font-size:.7rem;color:rgba(255,255,255,.32)}
+    @media(max-width:1100px){.page-header{padding:120px 28px 60px}.page-content{padding:60px 28px}.values-grid,.stats-row,.team-grid{grid-template-columns:1fr 1fr}.ft-top{grid-template-columns:1fr 1fr;gap:40px}}
+    @media(max-width:640px){.page-header,.page-content{padding:100px 18px 40px}.values-grid,.stats-row,.team-grid{grid-template-columns:1fr}.team-section{padding:40px 24px}footer{padding:60px 18px 36px}.ft-top{grid-template-columns:1fr}.ft-bottom{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="index.html" class="logo"><span class="logo-dot"></span>CodifyBD<em>.</em></a>
+  <button class="nav-toggle" id="navToggle">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-page="index">Home</a>
+    <div class="nav-dropdown" id="navDropdown">
+      <a href="#services" class="nav-drop-trigger">Services ▾</a>
+      <div class="nav-dropdown-content">
+        <a href="domain-registration.html" data-page="domain-registration">Domain Registration</a>
+        <a href="hosting.html" data-page="hosting">Web Hosting</a>
+        <a href="website-development.html">Website Development</a>
+        <a href="software-development.html">Software Development</a>
+        <a href="bulk-sms.html">Bulk SMS Service</a>
+        <a href="social-media.html">Social Media</a>
+        <a href="seo.html">SEO</a>
+        <a href="ecommerce.html">E-Commerce</a>
+      </div>
+    </div>
+    <a href="about.html" data-page="about">About</a>
+    <a href="#pricing">Pricing</a>
+    <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+    <a href="contact.html" data-page="contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+8801700000000" class="nav-phone">+880 17-0000-0000</a>
+    <a href="contact.html" class="nav-btn">Get Started →</a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>About CodifyBD</h1>
+  <p>Your trusted digital partner in Bangladesh — building brands, websites, software, and digital futures since 2016.</p>
+</header>
+
+<main class="page-content">
+  <div class="section-title">Our Story</div>
+  <p class="section-text">Founded in 2016, CodifyBD started with a simple mission: to make world-class digital services accessible to Bangladeshi businesses. What began as a small web development agency has grown into a comprehensive digital solutions provider serving over 500 clients across Bangladesh.<br><br>From startups to enterprises, we've helped businesses of all sizes establish their digital presence, streamline operations, and reach their customers through modern technology solutions.</p>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🎯</div>
+      <div class="value-title">Mission-Driven</div>
+      <div class="value-desc">Every project we take on is driven by a clear mission to help your business grow.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💡</div>
+      <div class="value-title">Innovation</div>
+      <div class="value-desc">We stay ahead of technology trends to deliver cutting-edge solutions.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <div class="value-title">Partnership</div>
+      <div class="value-desc">We build lasting relationships with our clients through quality service.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">📈</div>
+      <div class="value-title">Results</div>
+      <div class="value-desc">We measure success by the growth and ROI we deliver to clients.</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-n">500<span>+</span></div>
+      <div class="stat-l">Clients Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">8<span>yr</span></div>
+      <div class="stat-l">In Business</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">50<span>+</span></div>
+      <div class="stat-l">Team Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">15<span>+</span></div>
+      <div class="stat-l">Cities Served</div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-title">Our Leadership</div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">MR</div>
+        <div class="team-name">Md. Rahman</div>
+        <div class="team-role">Founder & CEO</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SI</div>
+        <div class="team-name">Sara Islam</div>
+        <div class="team-role">Head of Development</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AH</div>
+        <div class="team-name">Ali Hasan</div>
+        <div class="team-role">Head of Marketing</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">NK</div>
+        <div class="team-name">Nadia Khan</div>
+        <div class="team-role">Project Manager</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo"><span style="color:var(--red)">●</span> CodifyBD<em>.</em></div>
+      <div class="ft-tagline">Bangladesh's trusted digital partner — building brands, websites, software, and digital futures since 2016.</div>
+      <div class="ft-socials">
+        <div class="ft-soc">f</div><div class="ft-soc">in</div><div class="ft-soc">yt</div><div class="ft-soc">𝕏</div>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-t">Services</div>
+      <ul class="ft-links">
+        <li><a href="index.html#services">Domain & Hosting</a></li><li><a href="index.html#services">Website Development</a></li><li><a href="index.html#services">Software Development</a></li><li><a href="index.html#services">SMS Service</a></li><li><a href="index.html#services">Social Media Mgmt</a></li><li><a href="index.html#services">E-Commerce</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Company</div>
+      <ul class="ft-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Support</div>
+      <ul class="ft-links">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Client Portal</a></li>
+        <li><a href="#">Submit Ticket</a></li>
+        <li><a href="#">Server Status</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2024 CodifyBD Ltd. — Trade License: DNCC/TL/2016/XXXXX</div>
+    <div class="ft-status"><div class="status-dot"></div><div class="status-txt">All systems operational</div></div>
+  </div>
+</footer>
+<script>
+// Highlight active page in nav
+(function(){
+  const page=location.pathname.split('/').pop().replace('.html','')||'index';
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+    if(a.dataset.page===page)a.classList.add('active');else a.classList.remove('active');
+  });
+})();
+document.querySelector('.nav-toggle')?.addEventListener('click',()=>document.querySelector('.nav-links').classList.toggle('active'));
+document.addEventListener('click',(e)=>{if(!e.target.closest('.nav-links')&&!e.target.closest('.nav-toggle'))document.querySelector('.nav-links')?.classList.remove('active')});
+</script>
+</body>
+</html>
